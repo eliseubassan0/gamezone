@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone – Jogos Online Grátis</title>
+<meta name="description" content="Jogue centenas de jogos online grátis, organizados por categoria. Sem download, direto no navegador!">
+
+<!-- Google AdSense — SUBSTITUA ca-pub-XXXXXXXXXXXXXXXX pelo seu Publisher ID -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080810;
+  --surface: #0f0f1a;
+  --surface2: #14141f;
+  --surface3: #1a1a28;
+  --accent: #7c3aed;
+  --accent-bright: #a855f7;
+  --neon: #e879f9;
+  --gold: #fbbf24;
+  --green: #34d399;
+  --red: #f87171;
+  --text: #f0f0ff;
+  --muted: #6060a0;
+  --border: rgba(124,58,237,0.2);
+  --glow: 0 0 30px rgba(168,85,247,0.4);
+  --glow-sm: 0 0 12px rgba(168,85,247,0.25);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  font-weight:400;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* BG GRID */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(124,58,237,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(124,58,237,0.04) 1px,transparent 1px);
+  background-size:40px 40px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* ── HEADER ── */
+header{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;gap:16px;
+  padding:0 32px;
+  height:62px;
+  background:rgba(8,8,16,0.92);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(16px);
+}
+.logo{
+  font-family:'Orbitron',monospace;
+  font-size:1.4rem;font-weight:900;
+  color:var(--accent-bright);
+  text-shadow:var(--glow-sm);
+  letter-spacing:3px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.logo em{color:var(--neon);font-style:normal;}
+
+.header-search{
+  flex:1;position:relative;max-width:340px;
+}
+.header-search input{
+  width:100%;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:8px 16px 8px 38px;
+  border-radius:8px;
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.95rem;font-weight:600;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.header-search input:focus{border-color:var(--accent-bright);box-shadow:var(--glow-sm);}
+.header-search::before{
+  content:'⌕';
+  position:absolute;left:11px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:1.1rem;pointer-events:none;
+}
+.header-right{display:flex;align-items:center;gap:10px;margin-left:auto;}
+#adminBtn{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:0.8rem;padding:6px 12px;border-radius:6px;cursor:pointer;
+  font-family:'Orbitron',monospace;letter-spacing:1px;
+  transition:all .2s;
+}
+#adminBtn:hover{color:var(--accent-bright);border-color:var(--accent-bright);}
+
+/* ── AD BANNER TOP ── */
+.ad-banner-top{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  padding:10px 32px;
+  min-height:100px;
+  position:relative;z-index:1;
+}
+.ad-label{
+  position:absolute;top:4px;right:8px;
+  font-size:0.6rem;color:var(--muted);letter-spacing:1px;
+  font-family:'Orbitron',monospace;
+}
+
+/* ── LAYOUT ── */
+.layout{display:flex;position:relative;z-index:1;}
+
+/* ── SIDEBAR ── */
+aside{
+  width:210px;min-width:210px;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  padding:24px 0;
+  min-height:calc(100vh - 62px);
+  position:sticky;top:62px;
+  align-self:flex-start;
+  height:calc(100vh - 62px);
+  overflow-y:auto;
+}
+aside::-webkit-scrollbar{width:4px;}
+aside::-webkit-scrollbar-track{background:transparent;}
+aside::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+.sidebar-label{
+  font-family:'Orbitron',monospace;
+  font-size:0.6rem;font-weight:700;
+  color:var(--muted);letter-spacing:3px;
+  padding:0 20px;margin-bottom:8px;
+}
+.cat-list{list-style:none;margin-bottom:28px;}
+.cat-list li a{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 20px;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:0.95rem;font-weight:600;
+  transition:all .15s;
+  border-left:3px solid transparent;
+  cursor:pointer;
+}
+.cat-list li a:hover,.cat-list li a.active{
+  color:var(--text);
+  border-left-color:var(--accent-bright);
+  background:rgba(168,85,247,0.08);
+}
+.cat-list li a .cnt{
+  font-size:0.7rem;
+  background:var(--surface2);
+  color:var(--muted);
+  padding:2px 7px;border-radius:10px;
+  font-family:'Orbitron',monospace;
+}
+.cat-list li a.active .cnt{background:rgba(168,85,247,0.2);color:var(--accent-bright);}
+
+/* ad sidebar */
+.sidebar-ad{padding:16px;margin-top:10px;}
+
+/* ── MAIN CONTENT ── */
+.content{flex:1;padding:28px 32px;min-width:0;}
+
+/* SECTION HEADER */
+.sec-head{
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:18px;
+}
+.sec-head h2{
+  font-family:'Orbitron',monospace;
+  font-size:0.85rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:3px;
+  color:var(--text);
+  white-space:nowrap;
+}
+.sec-head .pill{
+  font-family:'Orbitron',monospace;
+  font-size:0.6rem;font-weight:700;
+  padding:3px 9px;border-radius:20px;
+  letter-spacing:1px;
+}
+.pill-hot{background:linear-gradient(90deg,#f87171,#fbbf24);color:#000;}
+.pill-new{background:linear-gradient(90deg,#34d399,#06b6d4);color:#000;}
+.pill-purple{background:rgba(168,85,247,0.2);color:var(--accent-bright);border:1px solid rgba(168,85,247,0.3);}
+.sec-head .line{flex:1;height:1px;background:var(--border);}
+
+/* STATS */
+.stats-row{
+  display:flex;gap:1px;
+  background:var(--border);
+  border-radius:10px;overflow:hidden;
+  border:1px solid var(--border);
+  margin-bottom:28px;
+}
+.stat-box{
+  flex:1;padding:14px 20px;
+  background:var(--surface);
+  display:flex;flex-direction:column;gap:2px;
+}
+.stat-box:hover{background:var(--surface2);}
+.stat-n{
+  font-family:'Orbitron',monospace;
+  font-size:1.5rem;font-weight:900;
+  color:var(--accent-bright);
+}
+.stat-l{font-size:0.7rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+
+/* GAMES GRID */
+.games-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(190px,1fr));
+  gap:16px;
+  margin-bottom:36px;
+}
+
+/* GAME CARD */
+.game-card{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+  position:relative;
+}
+.game-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 40px rgba(0,0,0,0.6),0 0 24px rgba(168,85,247,0.2);
+  border-color:rgba(168,85,247,0.5);
+}
+.game-thumb{
+  width:100%;aspect-ratio:16/9;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3.2rem;
+  position:relative;overflow:hidden;
+}
+.play-overlay{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,0.75);
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:6px;
+  opacity:0;transition:opacity .2s;
+}
+.game-card:hover .play-overlay{opacity:1;}
+.play-overlay .play-lbl{
+  font-family:'Orbitron',monospace;
+  font-size:0.75rem;font-weight:700;
+  color:var(--neon);letter-spacing:2px;
+}
+.play-overlay .play-cnt{
+  font-size:0.7rem;color:var(--muted);
+}
+.game-info{padding:10px 12px 12px;}
+.game-info h3{
+  font-size:0.95rem;font-weight:700;
+  color:var(--text);margin-bottom:6px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.game-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.tag{
+  font-size:0.65rem;font-weight:700;
+  padding:2px 7px;border-radius:4px;
+  text-transform:uppercase;letter-spacing:0.5px;
+}
+.tag-cat-acao{background:rgba(248,113,113,0.15);color:#f87171;}
+.tag-cat-aventura{background:rgba(52,211,153,0.15);color:#34d399;}
+.tag-cat-puzzle{background:rgba(96,165,250,0.15);color:#60a5fa;}
+.tag-cat-corrida{background:rgba(251,191,36,0.15);color:#fbbf24;}
+.tag-cat-plataforma{background:rgba(168,85,247,0.15);color:#a855f7;}
+.tag-cat-esporte{background:rgba(34,211,238,0.15);color:#22d3ee;}
+.tag-cat-rpg{background:rgba(232,121,249,0.15);color:#e879f9;}
+.tag-cat-outro{background:rgba(148,163,184,0.15);color:#94a3b8;}
+.tag-style{background:rgba(255,255,255,0.05);color:var(--muted);}
+
+.badge-hot{
+  position:absolute;top:7px;right:7px;
+  background:linear-gradient(90deg,#f87171,#fbbf24);
+  color:#000;font-family:'Orbitron',monospace;
+  font-size:0.55rem;font-weight:700;
+  padding:3px 7px;border-radius:4px;letter-spacing:1px;z-index:2;
+}
+.badge-new{
+  position:absolute;top:7px;left:7px;
+  background:var(--green);color:#000;
+  font-family:'Orbitron',monospace;
+  font-size:0.55rem;font-weight:700;
+  padding:3px 7px;border-radius:4px;letter-spacing:1px;z-index:2;
+}
+
+/* ── AD IN-GRID ── */
+.ad-in-grid{
+  background:var(--surface);
+  border:1px dashed rgba(168,85,247,0.2);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  aspect-ratio:16/9;
+  position:relative;
+  grid-column:span 1;
+}
+
+/* EMPTY */
+.empty{
+  text-align:center;padding:60px 20px;
+  color:var(--muted);
+}
+.empty .icon{font-size:3rem;margin-bottom:16px;}
+
+/* ── ADMIN LOGIN MODAL ── */
+.overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.9);
+  z-index:500;
+  align-items:center;justify-content:center;
+}
+.overlay.open{display:flex;}
+.modal-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:36px 40px;
+  width:360px;
+  box-shadow:var(--glow);
+  position:relative;
+}
+.modal-box h2{
+  font-family:'Orbitron',monospace;
+  font-size:1rem;font-weight:700;
+  color:var(--accent-bright);
+  margin-bottom:24px;
+  letter-spacing:2px;
+}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.field label{font-size:0.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.field input,.field select{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--text);
+  padding:10px 14px;border-radius:8px;
+  font-family:'Rajdhani',sans-serif;
+  font-size:0.95rem;font-weight:600;
+  outline:none;
+  transition:border-color .2s;
+}
+.field input:focus,.field select:focus{border-color:var(--accent-bright);}
+.field select option{background:#111;}
+.modal-err{color:var(--red);font-size:0.8rem;margin-top:-8px;margin-bottom:8px;display:none;}
+
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:10px 20px;border-radius:8px;
+  font-family:'Orbitron',monospace;
+  font-size:0.75rem;font-weight:700;
+  letter-spacing:1px;cursor:pointer;border:none;
+  transition:all .2s;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent-bright));
+  color:#fff;width:100%;
+}
+.btn-primary:hover{box-shadow:var(--glow);transform:translateY(-1px);}
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-size:0.7rem;padding:7px 14px;
+}
+.btn-ghost:hover{border-color:var(--accent-bright);color:var(--accent-bright);}
+.btn-danger{
+  background:transparent;border:1px solid rgba(248,113,113,0.3);
+  color:var(--red);font-size:0.65rem;padding:5px 10px;
+}
+.btn-danger:hover{background:rgba(248,113,113,0.1);}
+.btn-green{
+  background:linear-gradient(135deg,#059669,#34d399);color:#000;
+}
+.btn-green:hover{box-shadow:0 0 20px rgba(52,211,153,0.4);}
+
+/* ── ADMIN PANEL ── */
+#adminPanel{
+  display:none;
+  background:var(--surface2);
+  border:1px solid rgba(168,85,247,0.3);
+  border-radius:14px;
+  padding:24px 28px;
+  margin-bottom:28px;
+  position:relative;
+}
+#adminPanel.open{display:block;}
+.admin-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.admin-header h3{
+  font-family:'Orbitron',monospace;
+  font-size:0.85rem;color:var(--accent-bright);
+  letter-spacing:2px;
+}
+.form-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;}
+.form-row .field{flex:1;min-width:140px;margin-bottom:0;}
+.form-row .field.wide{flex:2;}
+
+/* ── GAME MODAL ── */
+#gameOverlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.97);
+  z-index:400;
+  flex-direction:column;
+}
+#gameOverlay.open{display:flex;}
+.game-modal-header{
+  display:flex;align-items:center;gap:14px;
+  padding:12px 24px;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.game-modal-title{
+  font-family:'Orbitron',monospace;
+  font-size:0.95rem;font-weight:700;
+  color:var(--accent-bright);
+  flex:1;
+}
+.game-modal-body{
+  flex:1;display:flex;flex-direction:column;
+  overflow:hidden;
+  position:relative;
+}
+#gameFrame{width:100%;flex:1;border:none;display:block;}
+
+/* AD BEFORE GAME */
+#adBeforeGame{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,0.97);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:20px;
+  z-index:10;
+}
+#adBeforeGame .ad-count{
+  font-family:'Orbitron',monospace;
+  font-size:0.8rem;color:var(--muted);
+  letter-spacing:2px;
+}
+#adBeforeGame .skip-btn{
+  background:var(--surface2);
+  border:1px solid var(--border);
+  color:var(--muted);
+  font-family:'Orbitron',monospace;
+  font-size:0.7rem;padding:8px 20px;
+  border-radius:6px;cursor:not-allowed;
+  letter-spacing:1px;
+}
+#adBeforeGame .skip-btn.ready{
+  color:var(--accent-bright);
+  border-color:var(--accent-bright);
+  cursor:pointer;
+}
+#adBeforeGame .skip-btn.ready:hover{box-shadow:var(--glow-sm);}
+
+/* DEATH OVERLAY */
+#deathOverlay{
+  display:none;position:absolute;inset:0;
+  background:rgba(0,0,0,0.9);
+  z-index:20;
+  align-items:center;justify-content:center;
+}
+#deathOverlay.open{display:flex;}
+.death-box{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:36px 40px;
+  text-align:center;
+  max-width:400px;
+  width:90%;
+  box-shadow:0 0 60px rgba(248,113,113,0.2);
+}
+.death-box h2{
+  font-family:'Orbitron',monospace;
+  font-size:1.2rem;font-weight:900;
+  color:var(--red);
+  margin-bottom:8px;
+  letter-spacing:2px;
+}
+.death-box p{
+  color:var(--muted);font-size:0.9rem;
+  margin-bottom:24px;
+}
+.death-actions{display:flex;flex-direction:column;gap:10px;}
+.btn-watch{
+  background:linear-gradient(135deg,#f59e0b,#fbbf24);
+  color:#000;
+  font-family:'Orbitron',monospace;
+  font-size:0.75rem;font-weight:700;
+  padding:12px 20px;border-radius:8px;
+  cursor:pointer;border:none;letter-spacing:1px;
+  transition:all .2s;display:flex;
+  align-items:center;justify-content:center;gap:8px;
+}
+.btn-watch:hover{box-shadow:0 0 20px rgba(251,191,36,0.4);}
+.death-sub{
+  font-size:0.7rem;color:var(--muted);
+  margin-top:10px;
+}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  aside{display:none;}
+  .content{padding:16px;}
+  header{padding:0 16px;}
+  .stats-row{display:grid;grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">GAME<em>ZONE</em></div>
+  <div class="header-search">
+    <input type="text" id="searchInput" placeholder="Buscar jogos..." oninput="doSearch()">
+  </div>
+  <div class="header-right">
+    <!-- botão admin discreto, só quem sabe procura -->
+    <button id="adminBtn" onclick="openAdminLogin()">⚙</button>
+  </div>
+</header>
+
+<!-- AD BANNER TOPO (mostra ao entrar no site) -->
+<div class="ad-banner-top" id="topBannerAd">
+  <span class="ad-label">PUBLICIDADE</span>
+  <!-- Cole aqui o bloco de anúncio do AdSense (tipo: leaderboard 728x90) -->
+  <ins class="adsbygoogle"
+       style="display:inline-block;width:728px;height:90px"
+       data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+       data-ad-slot="XXXXXXXXXX"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
+
+<!-- LAYOUT PRINCIPAL -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside>
+    <div class="sidebar-label">Categorias</div>
+    <ul class="cat-list" id="catList">
+      <li><a class="active" onclick="filterCat('todas',this)">🎮 Todas <span class="cnt" id="cnt-todas">0</span></a></li>
+      <li><a onclick="filterCat('acao',this)">🔥 Ação <span class="cnt" id="cnt-acao">0</span></a></li>
+      <li><a onclick="filterCat('aventura',this)">🗺️ Aventura <span class="cnt" id="cnt-aventura">0</span></a></li>
+      <li><a onclick="filterCat('puzzle',this)">🧩 Puzzle <span class="cnt" id="cnt-puzzle">0</span></a></li>
+      <li><a onclick="filterCat('corrida',this)">🏎️ Corrida <span class="cnt" id="cnt-corrida">0</span></a></li>
+      <li><a onclick="filterCat('plataforma',this)">🦘 Plataforma <span class="cnt" id="cnt-plataforma">0</span></a></li>
+      <li><a onclick="filterCat('esporte',this)">⚽ Esporte <span class="cnt" id="cnt-esporte">0</span></a></li>
+      <li><a onclick="filterCat('rpg',this)">⚔️ RPG <span class="cnt" id="cnt-rpg">0</span></a></li>
+      <li><a onclick="filterCat('outro',this)">🎲 Outro <span class="cnt" id="cnt-outro">0</span></a></li>
+    </ul>
+
+    <div class="sidebar-label">Ordenar</div>
+    <ul class="cat-list" id="sortList">
+      <li><a class="active" onclick="setSort('plays',this)">🔥 Mais jogados</a></li>
+      <li><a onclick="setSort('name',this)">🔤 Nome A–Z</a></li>
+      <li><a onclick="setSort('recent',this)">🆕 Recentes</a></li>
+    </ul>
+
+    <!-- SIDEBAR AD -->
+    <div class="sidebar-ad">
+      <div style="font-size:0.55rem;color:var(--muted);letter-spacing:1px;margin-bottom:4px;font-family:'Orbitron',monospace">PUBLICIDADE</div>
+      <!-- AdSense retângulo 300x250 -->
+      <ins class="adsbygoogle"
+           style="display:inline-block;width:160px;height:240px"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="XXXXXXXXXX"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+  </aside>
+
+  <!-- CONTEÚDO -->
+  <div class="content">
+
+    <!-- ADMIN PANEL (hidden por padrão) -->
+    <div id="adminPanel">
+      <div class="admin-header">
+        <h3>🔧 PAINEL ADMIN</h3>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-ghost" onclick="exportGames()">📤 Exportar</button>
+          <button class="btn btn-ghost" onclick="importClick()">📥 Importar</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importGames(event)">
+          <button class="btn btn-danger" onclick="logoutAdmin()">SAIR</button>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Nome</label><input type="text" id="inpName" placeholder="Ex: Sonic"></div>
+        <div class="field"><label>Emoji</label><input type="text" id="inpEmoji" placeholder="🎮" maxlength="4"></div>
+        <div class="field"><label>Categoria</label>
+          <select id="inpCat">
+            <option value="acao">🔥 Ação</option>
+            <option value="aventura">🗺️ Aventura</option>
+            <option value="puzzle">🧩 Puzzle</option>
+            <option value="corrida">🏎️ Corrida</option>
+            <option value="plataforma">🦘 Plataforma</option>
+            <option value="esporte">⚽ Esporte</option>
+            <option value="rpg">⚔️ RPG</option>
+            <option value="outro">🎲 Outro</option>
+          </select>
+        </div>
+        <div class="field"><label>Estilo</label>
+          <select id="inpStyle">
+            <option value="pixel">🕹️ Pixel Art</option>
+            <option value="3d">🌐 3D</option>
+            <option value="cartoon">🎨 Cartoon</option>
+            <option value="realista">📷 Realista</option>
+            <option value="minimalista">⚪ Minimalista</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field wide"><label>URL / caminho do jogo HTML</label><input type="text" id="inpUrl" placeholder="jogos/meu-jogo.html ou https://..."></div>
+        <div class="field" style="justify-content:flex-end">
+          <label>&nbsp;</label>
+          <button class="btn btn-primary" onclick="addGame()">+ ADICIONAR</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-box"><span class="stat-n" id="stTotal">0</span><span class="stat-l">Jogos</span></div>
+      <div class="stat-box"><span class="stat-n" id="stCats">0</span><span class="stat-l">Categorias</span></div>
+      <div class="stat-box"><span class="stat-n" id="stPlays">0</span><span class="stat-l">Partidas</span></div>
+      <div class="stat-box"><span class="stat-n" id="stOnline">👁️</span><span class="stat-l">Ao vivo</span></div>
+    </div>
+
+    <!-- MAIS JOGADOS -->
+    <div id="topSection">
+      <div class="sec-head">
+        <h2>Mais Jogados</h2>
+        <span class="pill pill-hot">🔥 HOT</span>
+        <div class="line"></div>
+      </div>
+      <div class="games-grid" id="topGrid"></div>
+    </div>
+
+    <!-- TODOS / FILTRADOS -->
+    <div class="sec-head">
+      <h2 id="secTitle">Todos os Jogos</h2>
+      <span class="pill pill-purple" id="secCount">0</span>
+      <div class="line"></div>
+    </div>
+    <div class="games-grid" id="mainGrid"></div>
+    <div class="empty" id="emptyState" style="display:none">
+      <div class="icon">🎮</div>
+      <p>Nenhum jogo encontrado.<br><span style="font-size:.8rem">Use o painel admin para adicionar jogos!</span></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════ MODAIS ══════════════════════════════ -->
+
+<!-- LOGIN ADMIN -->
+<div class="overlay" id="loginOverlay">
+  <div class="modal-box">
+    <button onclick="document.getElementById('loginOverlay').classList.remove('open')"
+      style="position:absolute;top:12px;right:16px;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer">✕</button>
+    <h2>🔐 ADMIN LOGIN</h2>
+    <div class="field"><label>Senha</label><input type="password" id="loginPwd" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <div class="modal-err" id="loginErr">Senha incorreta!</div>
+    <button class="btn btn-primary" onclick="doLogin()">ENTRAR</button>
+  </div>
+</div>
+
+<!-- GAME PLAYER -->
+<div id="gameOverlay">
+  <div class="game-modal-header">
+    <span id="gameTitle" class="game-modal-title">🎮 Carregando...</span>
+    <button class="btn btn-ghost" onclick="triggerDeath()" title="Simular morte (teste)">💀 Morri</button>
+    <button class="btn btn-danger" onclick="closeGame()">✕ FECHAR</button>
+  </div>
+  <div class="game-modal-body">
+    <iframe id="gameFrame" src="" allowfullscreen allow="autoplay"></iframe>
+
+    <!-- AD PRE-GAME -->
+    <div id="adBeforeGame">
+      <div style="font-size:0.7rem;color:var(--muted);font-family:'Orbitron',monospace;letter-spacing:2px">PUBLICIDADE</div>
+      <!-- AdSense bloco grande 336x280 -->
+      <ins class="adsbygoogle"
+           style="display:inline-block;width:336px;height:280px"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="XXXXXXXXXX"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      <div class="ad-count" id="adCountdown">O jogo começa em <span id="adSec">5</span>s</div>
+      <button class="skip-btn" id="skipBtn" onclick="skipAd()">AGUARDE...</button>
+    </div>
+
+    <!-- MORTE / GAME OVER -->
+    <div id="deathOverlay">
+      <div class="death-box">
+        <h2>💀 GAME OVER</h2>
+        <p>Você quer continuar de onde parou?</p>
+        <div class="death-actions">
+          <button class="btn-watch" onclick="watchAdAndContinue()">
+            📺 ASSISTIR ANÚNCIO E CONTINUAR
+          </button>
+          <button class="btn btn-primary" onclick="restartGame()" style="width:100%">
+            🔄 REINICIAR DO ZERO
+          </button>
+          <button class="btn btn-ghost" onclick="closeGame()" style="width:100%">
+            🏠 VOLTAR AO MENU
+          </button>
+          <div class="death-sub">Assista um anúncio de 5s para continuar de onde parou</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AD RECOMPENSADO (assistir para continuar) -->
+    <div id="rewardAdOverlay" style="display:none;position:absolute;inset:0;background:rgba(0,0,0,0.97);z-index:30;align-items:center;justify-content:center;flex-direction:column;gap:20px;">
+      <div style="font-size:0.7rem;color:var(--muted);font-family:'Orbitron',monospace;letter-spacing:2px">ASSISTINDO ANÚNCIO...</div>
+      <ins class="adsbygoogle"
+           style="display:inline-block;width:336px;height:280px"
+           data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+           data-ad-slot="XXXXXXXXXX"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      <div style="font-family:'Orbitron',monospace;font-size:0.8rem;color:var(--muted)">Continuando em <span id="rewardSec">5</span>s...</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════ SCRIPT ══════════════════════════════ -->
+<script>
+// ──────────────────────────────
+// ⚠️  CONFIGURE AQUI SUA SENHA
+// ──────────────────────────────
+const ADMIN_PASSWORD = "eliseu2709";
+// ──────────────────────────────
+
+const CAT_ICONS={acao:'🔥',aventura:'🗺️',puzzle:'🧩',corrida:'🏎️',plataforma:'🦘',esporte:'⚽',rpg:'⚔️',outro:'🎲'};
+const STYLE_ICONS={pixel:'🕹️','3d':'🌐',cartoon:'🎨',realista:'📷',minimalista:'⚪'};
+const CAT_BG={acao:'#1a0a0a',aventura:'#0a1a10',puzzle:'#0a0f1a',corrida:'#1a140a',plataforma:'#100a1a',esporte:'#0a1a1a',rpg:'#1a0a14',outro:'#111'};
+
+let games=JSON.parse(localStorage.getItem('gz_games')||'[]');
+let isAdmin=false;
+let curCat='todas';
+let curSort='plays';
+let curSearch='';
+let curGameId=null;
+
+function save(){localStorage.setItem('gz_games',JSON.stringify(games));}
+
+// seed de exemplo
+if(!games.length){
+  games=[
+    {id:1,name:'Snake Game',cat:'acao',style:'pixel',emoji:'🐍',url:'https://playsnake.org',plays:142,added:Date.now()-8e6},
+    {id:2,name:'2048',cat:'puzzle',style:'minimalista',emoji:'🔢',url:'https://play2048.co',plays:98,added:Date.now()-5e6},
+    {id:3,name:'Tetris',cat:'puzzle',style:'pixel',emoji:'🟦',url:'https://tetris.com/play-tetris',plays:76,added:Date.now()-3e6},
+    {id:4,name:'Dino Game',cat:'plataforma',style:'pixel',emoji:'🦕',url:'about:blank',plays:45,added:Date.now()-1e6},
+    {id:5,name:'Space Shooter',cat:'acao',style:'pixel',emoji:'🚀',url:'about:blank',plays:30,added:Date.now()-5e5},
+  ];
+  save();
+}
+
+// ── ADMIN ──
+function openAdminLogin(){
+  document.getElementById('loginOverlay').classList.add('open');
+  setTimeout(()=>document.getElementById('loginPwd').focus(),100);
+}
+function doLogin(){
+  const pwd=document.getElementById('loginPwd').value;
+  if(pwd===ADMIN_PASSWORD){
+    isAdmin=true;
+    document.getElementById('loginOverlay').classList.remove('open');
+    document.getElementById('loginPwd').value='';
+    document.getElementById('adminPanel').classList.add('open');
+    document.getElementById('adminBtn').textContent='🔧 ADMIN';
+    document.getElementById('adminBtn').style.color='var(--accent-bright)';
+    document.getElementById('loginErr').style.display='none';
+  } else {
+    document.getElementById('loginErr').style.display='block';
+    document.getElementById('loginPwd').value='';
+  }
+}
+function logoutAdmin(){
+  isAdmin=false;
+  document.getElementById('adminPanel').classList.remove('open');
+  document.getElementById('adminBtn').textContent='⚙';
+  document.getElementById('adminBtn').style.color='';
+}
+
+// ── ADD GAME ──
+function addGame(){
+  if(!isAdmin) return;
+  const name=document.getElementById('inpName').value.trim();
+  const emoji=document.getElementById('inpEmoji').value.trim()||CAT_ICONS[document.getElementById('inpCat').value];
+  const cat=document.getElementById('inpCat').value;
+  const style=document.getElementById('inpStyle').value;
+  const url=document.getElementById('inpUrl').value.trim();
+  if(!name||!url){alert('Preencha nome e URL!');return;}
+  games.push({id:Date.now(),name,cat,style,emoji,url,plays:0,added:Date.now()});
+  save();
+  document.getElementById('inpName').value='';
+  document.getElementById('inpEmoji').value='';
+  document.getElementById('inpUrl').value='';
+  render();
+}
+
+function removeGame(id,e){
+  e.stopPropagation();
+  if(!isAdmin||!confirm('Remover este jogo?')) return;
+  games=games.filter(g=>g.id!==id);
+  save();render();
+}
+
+function exportGames(){
+  const blob=new Blob([JSON.stringify(games,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='gamezone_jogos.json';
+  a.click();
+}
+function importClick(){document.getElementById('importFile').click();}
+function importGames(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{
+    try{games=JSON.parse(ev.target.result);save();render();alert('Importado com sucesso!');}
+    catch{alert('Arquivo inválido!');}
+  };r.readAsText(f);
+}
+
+// ── FILTERS & SORT ──
+function filterCat(cat,el){
+  curCat=cat;
+  document.querySelectorAll('#catList a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+  render();return false;
+}
+function setSort(by,el){
+  curSort=by;
+  document.querySelectorAll('#sortList a').forEach(a=>a.classList.remove('active'));
+  el.classList.add('active');
+  render();return false;
+}
+function doSearch(){curSearch=document.getElementById('searchInput').value.toLowerCase();render();}
+
+function getFiltered(){
+  let list=[...games];
+  if(curCat!=='todas') list=list.filter(g=>g.cat===curCat);
+  if(curSearch) list=list.filter(g=>g.name.toLowerCase().includes(curSearch)||g.cat.includes(curSearch));
+  if(curSort==='plays') list.sort((a,b)=>b.plays-a.plays);
+  else if(curSort==='name') list.sort((a,b)=>a.name.localeCompare(b.name));
+  else list.sort((a,b)=>b.added-a.added);
+  return list;
+}
+
+// ── RENDER ──
+function makeCard(g,hot=false){
+  const isNew=(Date.now()-g.added)<7*24*3600*1000;
+  return `
+    <div class="game-card" onclick="openGame(${g.id})">
+      ${hot&&g.plays>20?'<span class="badge-hot">HOT</span>':''}
+      ${isNew?'<span class="badge-new">NEW</span>':''}
+      <div class="game-thumb" style="background:${CAT_BG[g.cat]||'#111'}">
+        <span style="font-size:3rem">${g.emoji}</span>
+        <div class="play-overlay">
+          <span class="play-lbl">▶ JOGAR</span>
+          <span class="play-cnt">🎮 ${g.plays} partidas</span>
+        </div>
+      </div>
+      <div class="game-info">
+        <h3 title="${g.name}">${g.name}</h3>
+        <div class="game-tags">
+          <span class="tag tag-cat-${g.cat}">${CAT_ICONS[g.cat]||''} ${g.cat}</span>
+          <span class="tag tag-style">${STYLE_ICONS[g.style]||''} ${g.style}</span>
+          ${isAdmin?`<button class="btn btn-danger" onclick="removeGame(${g.id},event)" style="margin-left:auto">✕</button>`:''}
+        </div>
+      </div>
+    </div>`;
+}
+
+function render(){
+  const filtered=getFiltered();
+
+  // stats
+  document.getElementById('stTotal').textContent=games.length;
+  document.getElementById('stCats').textContent=[...new Set(games.map(g=>g.cat))].length;
+  document.getElementById('stPlays').textContent=games.reduce((a,b)=>a+b.plays,0);
+  document.getElementById('secCount').textContent=filtered.length;
+
+  const catNames={todas:'Todos os Jogos',acao:'🔥 Ação',aventura:'🗺️ Aventura',puzzle:'🧩 Puzzle',corrida:'🏎️ Corrida',plataforma:'🦘 Plataforma',esporte:'⚽ Esporte',rpg:'⚔️ RPG',outro:'🎲 Outro'};
+  document.getElementById('secTitle').textContent=catNames[curCat]||'Jogos';
+
+  // sidebar counts
+  ['todas','acao','aventura','puzzle','corrida','plataforma','esporte','rpg','outro'].forEach(c=>{
+    const el=document.getElementById('cnt-'+c);
+    if(el) el.textContent=c==='todas'?games.length:games.filter(g=>g.cat===c).length;
+  });
+
+  // top section
+  const topSec=document.getElementById('topSection');
+  const topGrid=document.getElementById('topGrid');
+  if(curCat==='todas'&&!curSearch){
+    topSec.style.display='';
+    const top=[...games].sort((a,b)=>b.plays-a.plays).slice(0,4);
+    topGrid.innerHTML=top.length?top.map(g=>makeCard(g,true)).join(''):'<p style="color:var(--muted);font-size:.9rem;grid-column:1/-1">Jogue alguns jogos para aparecerem aqui!</p>';
+  } else {
+    topSec.style.display='none';
+  }
+
+  // main grid
+  const mainGrid=document.getElementById('mainGrid');
+  const empty=document.getElementById('emptyState');
+  if(!filtered.length){mainGrid.innerHTML='';empty.style.display='';return;}
+  empty.style.display='none';
+
+  // insere um ad no meio da grade
+  let html=filtered.map((g,i)=>{
+    let card=makeCard(g);
+    if(i===5) card+=`
+      <div class="ad-in-grid">
+        <span style="font-size:0.55rem;color:var(--muted);position:absolute;top:4px;left:8px;font-family:'Orbitron',monospace;letter-spacing:1px">PUBLICIDADE</span>
+        <ins class="adsbygoogle" style="display:inline-block;width:180px;height:100px"
+             data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="XXXXXXXXXX"></ins>
+      </div>`;
+    return card;
+  }).join('');
+  mainGrid.innerHTML=html;
+  // ativa AdSense nos novos elementos
+  try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+}
+
+// ── GAME PLAYER ──
+let adTimer=null;
+let adSeconds=5;
+
+function openGame(id){
+  const g=games.find(x=>x.id===id);if(!g) return;
+  curGameId=id;
+  document.getElementById('gameTitle').textContent=g.emoji+' '+g.name;
+  document.getElementById('gameFrame').src=g.url;
+  document.getElementById('gameOverlay').classList.add('open');
+  document.getElementById('deathOverlay').classList.remove('open');
+  document.getElementById('rewardAdOverlay').style.display='none';
+  showPreAd();
+}
+
+function showPreAd(){
+  adSeconds=5;
+  const pre=document.getElementById('adBeforeGame');
+  const skip=document.getElementById('skipBtn');
+  const sec=document.getElementById('adSec');
+  pre.style.display='flex';
+  skip.textContent='AGUARDE...';
+  skip.classList.remove('ready');
+  sec.textContent=adSeconds;
+  clearInterval(adTimer);
+  adTimer=setInterval(()=>{
+    adSeconds--;
+    sec.textContent=adSeconds;
+    if(adSeconds<=0){
+      clearInterval(adTimer);
+      skip.textContent='▶ JOGAR AGORA';
+      skip.classList.add('ready');
+    }
+  },1000);
+}
+
+function skipAd(){
+  const skip=document.getElementById('skipBtn');
+  if(!skip.classList.contains('ready')) return;
+  document.getElementById('adBeforeGame').style.display='none';
+  clearInterval(adTimer);
+  // incrementa contador
+  const g=games.find(x=>x.id===curGameId);
+  if(g){g.plays++;save();render();}
+}
+
+function closeGame(){
+  document.getElementById('gameOverlay').classList.remove('open');
+  document.getElementById('gameFrame').src='';
+  clearInterval(adTimer);
+  curGameId=null;
+}
+
+// ── MORTE / GAME OVER ──
+// O botão "💀 Morri" é apenas para TESTE — em produção,
+// se o jogo tiver API (postMessage), conecte aqui.
+function triggerDeath(){
+  document.getElementById('deathOverlay').classList.add('open');
+}
+
+function restartGame(){
+  document.getElementById('deathOverlay').classList.remove('open');
+  const g=games.find(x=>x.id===curGameId);
+  if(g) document.getElementById('gameFrame').src=g.url;
+  showPreAd();
+}
+
+function watchAdAndContinue(){
+  document.getElementById('deathOverlay').classList.remove('open');
+  const rew=document.getElementById('rewardAdOverlay');
+  rew.style.display='flex';
+  let sec=5;
+  document.getElementById('rewardSec').textContent=sec;
+  const t=setInterval(()=>{
+    sec--;
+    document.getElementById('rewardSec').textContent=sec;
+    if(sec<=0){
+      clearInterval(t);
+      rew.style.display='none';
+      // continua: apenas remove overlay, jogo fica pausado no iframe
+    }
+  },1000);
+  try{(adsbygoogle=window.adsbygoogle||[]).push({});}catch(e){}
+}
+
+// fechar overlay ao clicar fora
+document.getElementById('loginOverlay').addEventListener('click',function(e){
+  if(e.target===this) this.classList.remove('open');
+});
+
+// ── INIT ──
+render();
+</script>
+</body>
+</html>
